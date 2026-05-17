@@ -5,10 +5,24 @@
  */
 public class CalculadorPromedio implements ICalculadorPromedio {
 
+    /**
+     * Calcula el promedio general de un array de calificaciones
+     * @param notas Array de calificaciones de los estudiantes
+     * @return El promedio de todas las notas
+     * @throws IllegalArgumentException si el array está vacío
+     */
     @Override
     public double calcularPromedioGeneral(double[] notas) {
-        // Implementación en el siguiente commit
-        return 0.0;
+        if (notas == null || notas.length == 0) {
+            throw new IllegalArgumentException("No hay calificaciones para calcular el promedio");
+        }
+
+        double suma = 0;
+        for (double nota : notas) {
+            suma += nota;
+        }
+
+        return suma / notas.length;
     }
 }
 
