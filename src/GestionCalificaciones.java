@@ -32,7 +32,7 @@ public class GestionCalificaciones {
     // Aprendiz 2
 
     public static void mostrarListado() {
-        System.out.println("Listado de estudiantes:");
+        System.out.println("Listado de los estudiantes:");
         int i = 1;
         for (Estudiante e : estudiantes) {
             System.out.println(i + ". " + e.toString());
@@ -44,7 +44,7 @@ public class GestionCalificaciones {
 
     public static void buscarEstudiante() {
         if (estudiantes.isEmpty()) {
-            System.out.println("No hay estudiantes registrados para buscar.");
+            System.out.println("No hay ningun estudiante registrado para buscar.");
             return;
         }
         Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);
