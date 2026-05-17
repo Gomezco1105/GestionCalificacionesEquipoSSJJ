@@ -1,4 +1,11 @@
 public class GestionCalificaciones {
+    private static RepositorioEstudiantes repositorio;
+    private static ServicioCalificaciones servicioCalificaciones;
+
+    static {
+        repositorio = new RepositorioEstudiantes();
+        servicioCalificaciones = new ServicioCalificaciones(repositorio);
+    }
 
     // Aprendiz 1
     public static void registrarEstudiante() {
