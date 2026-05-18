@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/src/IServicioCalificaciones.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/IServicioCalificaciones.java" />
+              <option name="updatedContent" value="/**&#10; * Interfaz para el Servicio de Calificaciones&#10; * Principio ISP: Interfaz segregada con métodos específicos&#10; * Principio DIP: Las dependencias dependen de abstracciones&#10; */&#10;public interface IServicioCalificaciones {&#10;    /**&#10;     * Calcula el promedio general de todos los estudiantes&#10;     */&#10;    double calcularPromedioGeneral();&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
