@@ -170,7 +170,78 @@ public class GestionCalificaciones {
         }
     }
 
+    private static void mostrarMenu() {
+        System.out.println();
+        System.out.println("Menu principal:");
+        System.out.println("1. Registrar estudiante");
+        System.out.println("2. Mostrar listado");
+        System.out.println("3. Buscar estudiante");
+        System.out.println("4. Calcular promedio");
+        System.out.println("5. Mostrar mayor nota");
+        System.out.println("6. Mostrar aprobados");
+        System.out.println("0. Salir");
+        System.out.print("Seleccione una opcion: ");
+    }
+
+    private static int leerOpcionMenu() {
+        while (true) {
+            if (!scanner.hasNextLine()) {
+                return 0;
+            }
+
+            String entrada = scanner.nextLine().trim();
+            if (entrada.isEmpty()) {
+                System.out.println("Opcion invalida. Ingrese un numero del menu.");
+                mostrarMenu();
+                continue;
+            }
+
+            try {
+                return Integer.parseInt(entrada);
+            } catch (NumberFormatException e) {
+                System.out.println("Opcion invalida. Ingrese un numero del menu.");
+                mostrarMenu();
+            }
+        }
+    }
+
+    private static void ejecutarOpcion(int opcion) {
+        switch (opcion) {
+            case 1:
+                registrarEstudiante();
+                break;
+            case 2:
+                mostrarListado();
+                break;
+            case 3:
+                buscarEstudiante();
+                break;
+            case 4:
+                calcularPromedio();
+                break;
+            case 5:
+                mostrarMayorNota();
+                break;
+            case 6:
+                mostrarAprobados();
+                break;
+            case 0:
+                System.out.println("Saliendo del sistema...");
+                break;
+            default:
+                System.out.println("Opcion invalida. Intente nuevamente.");
+                break;
+        }
+    }
+
     public static void main(String[] args) {
         System.out.println("Bienvenidos al Sistema de Gestion Calificaciones");
+
+        int opcion;
+        do {
+            mostrarMenu();
+            opcion = leerOpcionMenu();
+            ejecutarOpcion(opcion);
+        } while (opcion != 0);
     }
 }
