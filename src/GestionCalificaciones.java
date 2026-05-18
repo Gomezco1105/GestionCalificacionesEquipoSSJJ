@@ -4,26 +4,10 @@ import java.util.Locale;
 import java.util.Scanner;
 
 public class GestionCalificaciones {
-    private static CalculadorPromedio calculador = new CalculadorPromedio();
-
-
+    private static final CalculadorPromedio calculador = new CalculadorPromedio();
+    private static final int MAX_ESTUDIANTES = 100;
+    private static final Scanner scanner = new Scanner(System.in).useLocale(Locale.ROOT);
     private static final List<Estudiante> estudiantes = new ArrayList<>();
-
-
-    private static class Estudiante {
-        String nombre;
-        double notaFinal;
-
-        Estudiante(String nombre, double notaFinal) {
-            this.nombre = nombre;
-            this.notaFinal = notaFinal;
-        }
-
-        @Override
-        public String toString() {
-            return "Nombre: " + nombre + ", notaFinal: " + notaFinal;
-        }
-    }
 
     private static class Estudiante {
         private final String nombre;
@@ -41,56 +25,103 @@ public class GestionCalificaciones {
         double getNotaFinal() {
             return notaFinal;
         }
-    }
 
-    private static final java.util.List<Estudiante> estudiantes = new java.util.ArrayList<>();
+        @Override
+        public String toString() {
+            return "Nombre: " + nombre + ", notaFinal: " + notaFinal;
+        }
+    }
 
     // Aprendiz 1
     public static void registrarEstudiante() {
+        if (estudiantes.size() >= MAX_ESTUDIANTES) {
+            System.out.println("No se pueden registrar mas estudiantes.");
+            return;
+        }
 
+        System.out.print("Ingrese el nombre del estudiante: ");
+        String nombre = scanner.nextLine().trim();
+
+        while (nombre.isEmpty()) {
+            System.out.print("El nombre no puede estar vacio. Ingrese el nombre del estudiante: ");
+            nombre = scanner.nextLine().trim();
+        }
+
+        double nota;
+        while (true) {
+            System.out.print("Ingrese la calificacion del estudiante (0.0 a 5.0): ");
+            if (scanner.hasNextDouble()) {
+                nota = scanner.nextDouble();
+                scanner.nextLine();
+
+                if (nota >= 0.0 && nota <= 5.0) {
+                    break;
+                }
+            } else {
+                scanner.nextLine();
+            }
+
+            System.out.println("Calificacion invalida. Debe estar entre 0.0 y 5.0.");
+        }
+
+        estudiantes.add(new Estudiante(nombre, nota));
+        System.out.println("Estudiante registrado correctamente.");
     }
 
     // Aprendiz 2
-
     public static void mostrarListado() {
+        if (estudiantes.isEmpty()) {
+            System.out.println("No hay estudiantes registrados.");
+            return;
+        }
+
         System.out.println("Listado de los estudiantes:");
         int i = 1;
-        for (Estudiante e : estudiantes) {
-            System.out.println(i + ". " + e.toString());
+        for (Estudiante estudiante : estudiantes) {
+            System.out.println(i + ". " + estudiante);
             i++;
         }
     }
 
     // Aprendiz 2
-
     public static void buscarEstudiante() {
         if (estudiantes.isEmpty()) {
             System.out.println("No hay ningun estudiante registrado para buscar.");
             return;
         }
-        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);
+
         System.out.print("Ingrese el nombre a buscar: ");
-        String termino = sc.nextLine().trim().toLowerCase(Locale.ROOT);
+        String termino = scanner.nextLine().trim().toLowerCase(Locale.ROOT);
         boolean encontrado = false;
-        System.out.println("Resultados de la búsqueda:");
-        for (Estudiante e : estudiantes) {
-            if (e.nombre.toLowerCase(Locale.ROOT).contains(termino)) {
-                System.out.println(e.toString());
+
+        System.out.println("Resultados de la busqueda:");
+        for (Estudiante estudiante : estudiantes) {
+            if (estudiante.getNombre().toLowerCase(Locale.ROOT).contains(termino)) {
+                System.out.println(estudiante);
                 encontrado = true;
             }
         }
+
         if (!encontrado) {
-            System.out.println("No se encontró ningún estudiante con ese nombre.");
+            System.out.println("No se encontro ningun estudiante con ese nombre.");
         }
     }
 
     // Aprendiz 3
     public static void calcularPromedio() {
+        if (estudiantes.isEmpty()) {
+            System.out.println("No hay estudiantes registrados para calcular el promedio.");
+            return;
+        }
+
+        double[] notas = new double[estudiantes.size()];
+        for (int i = 0; i < estudiantes.size(); i++) {
+            notas[i] = estudiantes.get(i).getNotaFinal();
+        }
+
         try {
-            // Ejemplo con notas de estudiantes
-            double[] notas = {4.5, 3.8, 4.2, 3.5};
             double promedio = calculador.calcularPromedioGeneral(notas);
-            System.out.println("Promedio general: " + String.format("%.2f", promedio));
+            System.out.println("Promedio general: " + String.format(Locale.ROOT, "%.2f", promedio));
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -140,8 +171,6 @@ public class GestionCalificaciones {
     }
 
     public static void main(String[] args) {
-
         System.out.println("Bienvenidos al Sistema de Gestion Calificaciones");
-
     }
 }
